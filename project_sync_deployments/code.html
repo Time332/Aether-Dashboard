@@ -1,0 +1,688 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Sync &amp; Deployments — Aether Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9EE939',
+        'on-primary': '#1F3700',
+        'primary-container': '#84CC16',
+        'on-primary-container': '#315200',
+        'secondary': '#DDB7FF',
+        'on-secondary': '#490080',
+        'secondary-container': '#6F00BE',
+        'on-secondary-container': '#D6A9FF',
+        'tertiary': '#FFC1F9',
+        'on-tertiary': '#5A005F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F1511',
+        'on-background': '#DEE4DD',
+        'surface': '#0F1511',
+        'surface-container-lowest': '#0A100C',
+        'surface-container-low': '#171D19',
+        'surface-container': '#1B211D',
+        'surface-container-high': '#252B27',
+        'surface-container-highest': '#303631',
+        'on-surface': '#DEE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C1CAB0',
+        'outline': '#8B947D',
+        'outline-variant': '#424936',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Rail -->
+    <aside aria-label="Workspace navigation" class="w-16 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-xl sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-xl">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center font-display text-headline-md" title="Aether Command Center">
+          A
+        </div>
+
+        <nav class="flex flex-col items-center gap-gutter-md" aria-label="Primary sections">
+          <a href="../command-center-desktop/AetherCommandCenter.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Command Center Overview" aria-label="Command Center Overview">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+          </a>
+          <a href="../bulk-link-management/BulkLinkManagement.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Bulk Link Management" aria-label="Bulk Link Management">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+          </a>
+          <a href="../link-analytics/LinkAnalytics.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Link Analytics &amp; Traffic Insights" aria-label="Link Analytics and Traffic Insights">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          </a>
+          <button type="button" class="w-10 h-10 rounded-md bg-surface-container-high text-primary border border-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Project Sync &amp; Deployments" aria-label="Project Sync and Deployments" aria-current="page">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_sync</span>
+          </button>
+          <a href="../settings-profile/SettingsProfile.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Settings &amp; Profile" aria-label="Settings and Profile">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-success" title="Syncology Engine Online"></span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-page-margin max-w-[1440px] mx-auto flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <header class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../command-center-desktop/AetherCommandCenter.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span>Command Center</span>
+            </a>
+            <span class="text-outline">/</span>
+            <span class="font-label text-label-sm text-primary">Project Sync &amp; Deployments</span>
+          </div>
+          <h1 class="font-display text-headline-lg text-on-surface">Project Sync &amp; Deployments</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Unified syncology across Mobile, PC, and Desktop — track Netlify free-tier limits and route builds to GitHub Pages.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span id="last-sync-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Last sync: 02:41 SAST</span>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="sync-all-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg">Sync All</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Top Telemetry Row: Netlify Quota, GitHub Pages Fallback, Device Syncology -->
+      <section aria-label="Deployment quota and sync summary" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Netlify Free-Tier Quota -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Netlify Free Tier</p>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">300 / 300 Build Mins</h2>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Capped</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div class="h-full bg-warning rounded-full" style="width: 100%;"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span>Bandwidth: 98.4 / 100 GB</span>
+              <span>Resets 01 Jan</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant">Auto-fallback to GitHub Pages</span>
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input type="checkbox" id="auto-fallback-toggle" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+              <span class="font-label text-label-sm text-primary">Enabled</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- GitHub Pages Fallback Engine -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">GitHub Pages Target</p>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">github.com/mzamo-za</h2>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-success font-label text-label-sm">Active Host</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md">
+              <p class="font-label text-label-sm text-on-surface-variant">Live Pages</p>
+              <p id="gh-count" class="font-mono text-headline-md text-primary tabular-nums mt-gutter-xs">4</p>
+            </div>
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md">
+              <p class="font-label text-label-sm text-on-surface-variant">Pending Migration</p>
+              <p id="netlify-count" class="font-mono text-headline-md text-warning tabular-nums mt-gutter-xs">2</p>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Zero build-minute cap on static sites</span>
+            <span class="font-mono text-mono-sm text-success">HTTPS Ready</span>
+          </div>
+        </article>
+
+        <!-- Multi-Device Syncology -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Device Syncology</p>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">3 Workstations Linked</h2>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-secondary font-label text-label-sm">Real-time</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">desktop_windows</span>
+                Desktop Cockpit (Brackenfell)
+              </span>
+              <span class="font-mono text-mono-sm text-success">Online</span>
+            </div>
+            <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">laptop_mac</span>
+                Windows PC Workstation
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Synced 14m</span>
+            </div>
+            <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">smartphone</span>
+                Galaxy Mobile Studio
+              </span>
+              <span class="font-mono text-mono-sm text-success">Online</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Content Split: Multi-Device Project Registry (8 cols) + Live GitHub Build Feed (4 cols) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Project Registry -->
+        <section aria-label="Multi-device project registry" class="xl:col-span-8 rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Multi-Device Project Registry</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Filter by origin device, migrate capped Netlify apps to GitHub Pages, or hand off preview links.</p>
+            </div>
+
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" id="project-search" placeholder="Search repos or domains..." aria-label="Search projects" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant pl-9 pr-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <!-- Device Filter Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter projects by origin device">
+            <button type="button" data-device-filter="all" class="device-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">All Devices (6)</button>
+            <button type="button" data-device-filter="Desktop" class="device-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Desktop (2)</button>
+            <button type="button" data-device-filter="PC" class="device-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">PC (2)</button>
+            <button type="button" data-device-filter="Mobile" class="device-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Mobile (2)</button>
+          </div>
+
+          <!-- Project List -->
+          <div id="project-list" class="flex flex-col gap-gutter-md">
+            <!-- Project 1 -->
+            <article class="project-row rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-device="Desktop" data-host="netlify" data-name="aether-command-center mzamo-za.netlify.app">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">desktop_windows</span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-sm text-on-surface">aether-command-center</h3>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Desktop</span>
+                      <span class="host-badge px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Netlify (Capped)</span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">aether-command-center.netlify.app • main</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" class="migrate-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+                    <span>Migrate to GitHub</span>
+                  </button>
+                  <button type="button" data-url="https://mzamo-za.github.io/aether-command-center" class="copy-url-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span>Copy URL</span>
+                  </button>
+                  <button type="button" class="qr-toggle-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-label="Toggle cross-device handoff QR">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                  </button>
+                </div>
+              </div>
+              <div class="qr-drawer hidden rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">qr_code_2</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Cross-Device Handoff Ready</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">https://mzamo-za.github.io/aether-command-center</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Scan from Mobile</span>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-row rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-device="Mobile" data-host="github" data-name="falsebay-weather-pwa github.io">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-tertiary shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smartphone</span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-sm text-on-surface">falsebay-weather-pwa</h3>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Mobile</span>
+                      <span class="host-badge px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-success font-label text-label-sm">GitHub Pages</span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">mzamo-za.github.io/falsebay-weather-pwa • gh-pages</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-url="https://mzamo-za.github.io/falsebay-weather-pwa" class="copy-url-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span>Copy URL</span>
+                  </button>
+                  <button type="button" class="qr-toggle-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-label="Toggle cross-device handoff QR">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                  </button>
+                </div>
+              </div>
+              <div class="qr-drawer hidden rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">qr_code_2</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Cross-Device Handoff Ready</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">https://mzamo-za.github.io/falsebay-weather-pwa</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Synced from Mobile</span>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-row rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-device="PC" data-host="netlify" data-name="buildshift-za-landing netlify.app">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">laptop_mac</span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-sm text-on-surface">buildshift-za-landing</h3>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">PC</span>
+                      <span class="host-badge px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Netlify (Capped)</span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">buildshift-za.netlify.app • main</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" class="migrate-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+                    <span>Migrate to GitHub</span>
+                  </button>
+                  <button type="button" data-url="https://mzamo-za.github.io/buildshift-za" class="copy-url-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span>Copy URL</span>
+                  </button>
+                  <button type="button" class="qr-toggle-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-label="Toggle cross-device handoff QR">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                  </button>
+                </div>
+              </div>
+              <div class="qr-drawer hidden rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">qr_code_2</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Cross-Device Handoff Ready</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">https://mzamo-za.github.io/buildshift-za</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Created on PC</span>
+              </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article class="project-row rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-device="PC" data-host="github" data-name="mzamo-portfolio-v3 github.io">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">laptop_mac</span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-sm text-on-surface">mzamo-portfolio-v3</h3>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">PC</span>
+                      <span class="host-badge px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-success font-label text-label-sm">GitHub Pages</span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">mzamo-za.github.io/portfolio-v3 • main</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-url="https://mzamo-za.github.io/portfolio-v3" class="copy-url-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span>Copy URL</span>
+                  </button>
+                  <button type="button" class="qr-toggle-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-label="Toggle cross-device handoff QR">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                  </button>
+                </div>
+              </div>
+              <div class="qr-drawer hidden rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">qr_code_2</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Cross-Device Handoff Ready</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">https://mzamo-za.github.io/portfolio-v3</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Created on PC</span>
+              </div>
+            </article>
+
+            <!-- Project 5 -->
+            <article class="project-row rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-device="Mobile" data-host="github" data-name="quick-note-sync github.io">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-tertiary shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smartphone</span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-sm text-on-surface">quick-note-sync</h3>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Mobile</span>
+                      <span class="host-badge px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-success font-label text-label-sm">GitHub Pages</span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">mzamo-za.github.io/quick-note-sync • gh-pages</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-url="https://mzamo-za.github.io/quick-note-sync" class="copy-url-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span>Copy URL</span>
+                  </button>
+                  <button type="button" class="qr-toggle-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-label="Toggle cross-device handoff QR">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                  </button>
+                </div>
+              </div>
+              <div class="qr-drawer hidden rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">qr_code_2</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Cross-Device Handoff Ready</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">https://mzamo-za.github.io/quick-note-sync</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Created on Mobile</span>
+              </div>
+            </article>
+
+            <!-- Project 6 -->
+            <article class="project-row rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-device="Desktop" data-host="github" data-name="capetown-transit-lite github.io">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">desktop_windows</span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-sm text-on-surface">capetown-transit-lite</h3>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Desktop</span>
+                      <span class="host-badge px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-success font-label text-label-sm">GitHub Pages</span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">mzamo-za.github.io/cpt-transit • main</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-url="https://mzamo-za.github.io/cpt-transit" class="copy-url-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span>Copy URL</span>
+                  </button>
+                  <button type="button" class="qr-toggle-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-label="Toggle cross-device handoff QR">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                  </button>
+                </div>
+              </div>
+              <div class="qr-drawer hidden rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">qr_code_2</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Cross-Device Handoff Ready</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">https://mzamo-za.github.io/cpt-transit</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Created on Desktop</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right Column: Live GitHub Actions Build Feed -->
+        <aside aria-label="Live GitHub build feed" class="xl:col-span-4 rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Live Build Feed</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label text-label-sm">GitHub Actions</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Recent deployments across your linked repositories.</p>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">falsebay-weather-pwa</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  Passed
+                </span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface-variant">commit 8f3a19c • Mobile • 02:38 SAST</p>
+            </div>
+
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">mzamo-portfolio-v3</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  Passed
+                </span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface-variant">commit 4c12e0b • PC • 01:52 SAST</p>
+            </div>
+
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">quick-note-sync</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-warning">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                  Queued
+                </span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface-variant">commit 9d04a77 • Mobile • 02:40 SAST</p>
+            </div>
+
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">capetown-transit-lite</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  Passed
+                </span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface-variant">commit 2b77f11 • Desktop • Yesterday</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.device-chip');
+      const rows = document.querySelectorAll('.project-row');
+      const searchInput = document.getElementById('project-search');
+      const ghCountEl = document.getElementById('gh-count');
+      const netlifyCountEl = document.getElementById('netlify-count');
+      const syncAllBtn = document.getElementById('sync-all-btn');
+      const lastSyncLabel = document.getElementById('last-sync-label');
+
+      let activeDevice = 'all';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        rows.forEach((row) => {
+          const matchesDevice = activeDevice === 'all' || row.dataset.device === activeDevice;
+          const matchesQuery = !q || row.dataset.name.toLowerCase().includes(q);
+          row.classList.toggle('hidden', !(matchesDevice && matchesQuery));
+        });
+      }
+
+      function updateHostCounts() {
+        let gh = 0;
+        let nl = 0;
+        rows.forEach((r) => {
+          if (r.dataset.host === 'github') gh++;
+          else nl++;
+        });
+        ghCountEl.textContent = String(gh);
+        netlifyCountEl.textContent = String(nl);
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeDevice = chip.dataset.deviceFilter;
+          chips.forEach((c) => {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          });
+          chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          chip.classList.add('bg-primary', 'text-on-primary');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      document.querySelectorAll('.migrate-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.project-row');
+          row.dataset.host = 'github';
+          const badge = row.querySelector('.host-badge');
+          badge.textContent = 'GitHub Pages';
+          badge.classList.remove('bg-error-container', 'text-on-error-container');
+          badge.classList.add('bg-surface-container-high', 'text-success');
+          btn.remove();
+          updateHostCounts();
+        });
+      });
+
+      document.querySelectorAll('.copy-url-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.url;
+          if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+          const label = btn.querySelector('span:last-child');
+          label.textContent = 'Copied';
+          setTimeout(() => { label.textContent = 'Copy URL'; }, 1400);
+        });
+      });
+
+      document.querySelectorAll('.qr-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drawer = btn.closest('.project-row').querySelector('.qr-drawer');
+          drawer.classList.toggle('hidden');
+        });
+      });
+
+      syncAllBtn.addEventListener('click', () => {
+        const label = syncAllBtn.querySelector('span:last-child');
+        label.textContent = 'Synced';
+        lastSyncLabel.textContent = 'Last sync: Just now';
+        setTimeout(() => { label.textContent = 'Sync All'; }, 1500);
+      });
+    })();
+  </script>
+
+
+</body></html>

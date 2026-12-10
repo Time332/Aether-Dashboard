@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Link Management — Aether Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9EE939',
+        'on-primary': '#1F3700',
+        'primary-container': '#84CC16',
+        'on-primary-container': '#315200',
+        'secondary': '#DDB7FF',
+        'on-secondary': '#490080',
+        'secondary-container': '#6F00BE',
+        'on-secondary-container': '#D6A9FF',
+        'tertiary': '#FFC1F9',
+        'on-tertiary': '#5A005F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F1511',
+        'on-background': '#DEE4DD',
+        'surface': '#0F1511',
+        'surface-container-lowest': '#0A100C',
+        'surface-container-low': '#171D19',
+        'surface-container': '#1B211D',
+        'surface-container-high': '#252B27',
+        'surface-container-highest': '#303631',
+        'on-surface': '#DEE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C1CAB0',
+        'outline': '#8B947D',
+        'outline-variant': '#424936',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Rail (Shared Shell) -->
+    <aside aria-label="Workspace navigation" class="w-16 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-xl sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-xl">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center font-display text-headline-md" title="Aether Command Center">
+          A
+        </div>
+
+        <nav class="flex flex-col items-center gap-gutter-md" aria-label="Primary sections">
+          <a href="../command-center-desktop/AetherCommandCenter.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Command Center Overview" aria-label="Command Center Overview">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+          </a>
+          <button type="button" class="w-10 h-10 rounded-md bg-surface-container-high text-primary border border-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Bulk Link Management" aria-label="Bulk Link Management" aria-current="page">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+          </button>
+          <a href="../link-analytics/LinkAnalytics.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Link Analytics &amp; Traffic Insights" aria-label="Link Analytics and Traffic Insights">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          </a>
+          <a href="../project-sync/ProjectSyncDeployments.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Project Sync &amp; Deployments" aria-label="Project Sync and Deployments">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_sync</span>
+          </a>
+          <a href="../settings-profile/SettingsProfile.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Settings &amp; Profile" aria-label="Settings and Profile">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-md">
+        <button type="button" id="open-import-rail" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-primary hover:border-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Bulk Import Links" aria-label="Bulk Import Links">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-page-margin max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <header class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-md">
+            <a href="../command-center-desktop/AetherCommandCenter.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span>Command Center</span>
+            </a>
+            <span class="text-outline">/</span>
+            <span class="font-label text-label-sm text-primary">Link Library</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <h1 class="font-display text-headline-lg text-on-surface">Bulk Link Management</h1>
+            <span id="total-links-pill" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary tabular-nums">10 Links</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">Organize, validate, pin to dock, and bulk-import shortcuts across Mzamo’s workspace.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="check-health-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">health_and_safety</span>
+            <span data-design-text-token="label-lg">Verify Links</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="toggle-import-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">playlist_add</span>
+            <span data-design-text-token="label-lg">Bulk Import</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="toggle-add-single-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add Link</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Telemetry Summary Row -->
+      <section aria-label="Link statistics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Total Saved</p>
+            <p id="stat-total" class="font-mono text-headline-lg text-on-surface tabular-nums">10</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">bookmarks</span>
+        </div>
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Pinned to Dock</p>
+            <p id="stat-pinned" class="font-mono text-headline-lg text-primary tabular-nums">6</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">push_pin</span>
+        </div>
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Healthy (200 OK)</p>
+            <p id="stat-healthy" class="font-mono text-headline-lg text-success tabular-nums">8</p>
+          </div>
+          <span class="material-symbols-outlined text-success text-headline-lg" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Needs Review</p>
+            <p id="stat-broken" class="font-mono text-headline-lg text-warning tabular-nums">2</p>
+          </div>
+          <span class="material-symbols-outlined text-warning text-headline-lg" aria-hidden="true">warning</span>
+        </div>
+      </section>
+
+      <!-- Collapsible Bulk Import Panel -->
+      <section id="bulk-import-panel" class="hidden rounded-lg bg-surface-container-low border border-primary p-gutter-xl flex flex-col gap-gutter-md" aria-label="Bulk import URLs">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Bulk Import URLs</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Paste one URL per line (optionally formatted as <span class="font-mono text-mono-sm text-primary">Title | https://...</span>) and assign a category.</p>
+          </div>
+          <button type="button" id="close-import-btn" aria-label="Close bulk import" class="w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="bulk-import-form" class="flex flex-col gap-gutter-md">
+          <textarea id="bulk-import-textarea" rows="4" placeholder="BuildShift Docs | https://docs.buildshift.co.za
+https://linear.app/artvault
+https://capetown.gov.za/eservices" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md font-mono text-mono-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="bulk-import-category" class="font-label text-label-sm text-on-surface-variant">Default Category:</label>
+              <select id="bulk-import-category" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="Workspace">Workspace</option>
+                <option value="Dev &amp; Deploy">Dev &amp; Deploy</option>
+                <option value="Personal &amp; Comms">Personal &amp; Comms</option>
+                <option value="Cape Town">Cape Town</option>
+              </select>
+            </div>
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Import All Links</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Collapsible Single Add Form -->
+      <form id="add-single-form" class="hidden rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+        <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Link Title</span>
+          <input id="single-title-input" type="text" placeholder="e.g. Figma Design System" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="md:col-span-5 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Target URL</span>
+          <input id="single-url-input" type="url" placeholder="https://..." class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Category</span>
+          <select id="single-cat-input" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Workspace">Workspace</option>
+            <option value="Dev &amp; Deploy">Dev &amp; Deploy</option>
+            <option value="Personal &amp; Comms">Personal &amp; Comms</option>
+            <option value="Cape Town">Cape Town</option>
+          </select>
+        </label>
+        <button type="submit" class="md:col-span-1 px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Save</button>
+      </form>
+
+      <!-- Main Table Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <!-- Filter & Bulk Action Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-outline text-body-md">search</span>
+              <input id="link-search-input" type="search" placeholder="Filter links or URLs..." class="w-64 rounded-md bg-surface-container-lowest border border-outline-variant pl-9 pr-gutter-md py-gutter-xs font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Category filter">
+              <button type="button" data-cat-filter="All" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+              <button type="button" data-cat-filter="Workspace" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">Workspace</button>
+              <button type="button" data-cat-filter="Dev &amp; Deploy" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">Dev &amp; Deploy</button>
+              <button type="button" data-cat-filter="Personal &amp; Comms" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">Personal &amp; Comms</button>
+              <button type="button" data-cat-filter="Cape Town" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">Cape Town</button>
+            </div>
+          </div>
+
+          <!-- Bulk Selection Action Bar -->
+          <div id="bulk-action-bar" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant">
+            <span id="selected-count-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0 selected</span>
+            <button type="button" id="bulk-pin-btn" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-primary font-label text-label-sm hover:bg-surface-variant disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed" disabled>Pin to Dock</button>
+            <button type="button" id="bulk-unpin-btn" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-surface-variant disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed" disabled>Unpin</button>
+            <button type="button" id="bulk-delete-btn" class="px-gutter-sm py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-sm hover:opacity-90 disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed" disabled>Delete</button>
+          </div>
+        </div>
+
+        <!-- Links Table -->
+        <div class="overflow-x-auto rounded-md border border-outline-variant">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-lowest border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+              <tr>
+                <th class="p-gutter-md w-10">
+                  <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible links" class="rounded bg-surface-container-low border-outline text-primary focus:ring-primary">
+                </th>
+                <th class="p-gutter-md">Link Name</th>
+                <th class="p-gutter-md">URL</th>
+                <th class="p-gutter-md">Category</th>
+                <th class="p-gutter-md">Dock Status</th>
+                <th class="p-gutter-md">Health</th>
+                <th class="p-gutter-md text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="links-tbody" class="divide-y divide-outline-variant bg-surface-container-low font-body text-body-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const links = [
+        { id: 1, title: 'BuildShift ZA', url: 'https://mzamo-buildshiftza.netlify.app', category: 'Workspace', pinned: true, health: '200 OK', selected: false },
+        { id: 2, title: 'GitHub Repo', url: 'https://github.com/mzamo/aether-command-center', category: 'Dev & Deploy', pinned: true, health: '200 OK', selected: false },
+        { id: 3, title: 'Netlify Dashboard', url: 'https://app.netlify.com/sites/aether-command-center', category: 'Dev & Deploy', pinned: true, health: '200 OK', selected: false },
+        { id: 4, title: 'Spotify Web', url: 'https://open.spotify.com', category: 'Personal & Comms', pinned: true, health: '200 OK', selected: false },
+        { id: 5, title: 'WhatsApp Web', url: 'https://web.whatsapp.com', category: 'Personal & Comms', pinned: true, health: '200 OK', selected: false },
+        { id: 6, title: 'Cape Town e-Services', url: 'https://eservices.capetown.gov.za', category: 'Cape Town', pinned: true, health: '200 OK', selected: false },
+        { id: 7, title: 'ArtVault Studios Staging', url: 'https://staging.artvault-studios.co.za', category: 'Workspace', pinned: false, health: '404 Check', selected: false },
+        { id: 8, title: 'Tailwind Token Docs', url: 'https://tailwindcss.com/docs/theme', category: 'Dev & Deploy', pinned: false, health: '200 OK', selected: false },
+        { id: 9, title: 'MyBroadband Fibre Map', url: 'https://mybroadband.co.za/news/fibre', category: 'Cape Town', pinned: false, health: '200 OK', selected: false },
+        { id: 10, title: 'Old Portfolio Archive', url: 'https://mzamo-v1.netlify.app', category: 'Workspace', pinned: false, health: '404 Check', selected: false }
+      ];
+
+      let nextId = 11;
+      let activeCat = 'All';
+      let searchQuery = '';
+
+      function getFiltered() {
+        return links.filter((l) => {
+          const matchCat = activeCat === 'All' || l.category === activeCat;
+          const q = searchQuery.toLowerCase();
+          const matchQ = !q || l.title.toLowerCase().includes(q) || l.url.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+      }
+
+      function renderStats() {
+        const total = links.length;
+        const pinned = links.filter((l) => l.pinned).length;
+        const healthy = links.filter((l) => l.health === '200 OK').length;
+        const broken = total - healthy;
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-pinned').textContent = pinned;
+        document.getElementById('stat-healthy').textContent = healthy;
+        document.getElementById('stat-broken').textContent = broken;
+        document.getElementById('total-links-pill').textContent = `${total} Links`;
+
+        const selectedCount = links.filter((l) => l.selected).length;
+        document.getElementById('selected-count-label').textContent = `${selectedCount} selected`;
+        ['bulk-pin-btn', 'bulk-unpin-btn', 'bulk-delete-btn'].forEach((id) => {
+          document.getElementById(id).disabled = selectedCount === 0;
+        });
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('links-tbody');
+        tbody.innerHTML = '';
+        const visible = getFiltered();
+
+        visible.forEach((item) => {
+          const tr = document.createElement('tr');
+          tr.className = `transition-colors duration-state-change hover:bg-surface-container-high ${item.selected ? 'bg-surface-container-high' : ''}`;
+          const healthCls = item.health === '200 OK' ? 'text-success bg-surface-container' : 'text-warning bg-surface-container';
+          const pinLabel = item.pinned ? 'Pinned to Dock' : 'Library Only';
+          const pinCls = item.pinned ? 'text-primary border-primary bg-surface-container' : 'text-on-surface-variant border-outline-variant bg-surface-container-lowest';
+
+          tr.innerHTML = `
+            <td class="p-gutter-md">
+              <input type="checkbox" ${item.selected ? 'checked' : ''} aria-label="Select ${item.title}" class="row-checkbox rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            </td>
+            <td class="p-gutter-md font-title text-title-sm text-on-surface">${item.title}</td>
+            <td class="p-gutter-md font-mono text-mono-sm text-on-surface-variant">${item.url}</td>
+            <td class="p-gutter-md">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">${item.category}</span>
+            </td>
+            <td class="p-gutter-md">
+              <button type="button" class="toggle-pin-btn px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm ${pinCls}">${pinLabel}</button>
+            </td>
+            <td class="p-gutter-md">
+              <span class="px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm tabular-nums ${healthCls}">${item.health}</span>
+            </td>
+            <td class="p-gutter-md text-right">
+              <div class="inline-flex items-center gap-gutter-xs">
+                <button type="button" class="copy-url-btn w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary flex items-center justify-center" title="Copy URL" aria-label="Copy URL for ${item.title}">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" class="delete-row-btn w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-error flex items-center justify-center" title="Delete link" aria-label="Delete ${item.title}">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </td>
+          `;
+
+          tr.querySelector('.row-checkbox').addEventListener('change', (e) => {
+            item.selected = e.target.checked;
+            renderStats();
+            renderTable();
+          });
+          tr.querySelector('.toggle-pin-btn').addEventListener('click', () => {
+            item.pinned = !item.pinned;
+            renderStats();
+            renderTable();
+          });
+          tr.querySelector('.copy-url-btn').addEventListener('click', (btnEvt) => {
+            const icon = btnEvt.currentTarget.querySelector('span');
+            icon.textContent = 'check';
+            setTimeout(() => { icon.textContent = 'content_copy'; }, 1200);
+          });
+          tr.querySelector('.delete-row-btn').addEventListener('click', () => {
+            const idx = links.findIndex((l) => l.id === item.id);
+            if (idx !== -1) links.splice(idx, 1);
+            renderStats();
+            renderTable();
+          });
+
+          tbody.appendChild(tr);
+        });
+
+        const allChecked = visible.length > 0 && visible.every((l) => l.selected);
+        document.getElementById('select-all-checkbox').checked = allChecked;
+      }
+
+      renderStats();
+      renderTable();
+
+      // Select all visible
+      document.getElementById('select-all-checkbox').addEventListener('change', (e) => {
+        const checked = e.target.checked;
+        getFiltered().forEach((l) => { l.selected = checked; });
+        renderStats();
+        renderTable();
+      });
+
+      // Bulk actions
+      document.getElementById('bulk-pin-btn').addEventListener('click', () => {
+        links.forEach((l) => { if (l.selected) { l.pinned = true; l.selected = false; } });
+        renderStats();
+        renderTable();
+      });
+      document.getElementById('bulk-unpin-btn').addEventListener('click', () => {
+        links.forEach((l) => { if (l.selected) { l.pinned = false; l.selected = false; } });
+        renderStats();
+        renderTable();
+      });
+      document.getElementById('bulk-delete-btn').addEventListener('click', () => {
+        for (let i = links.length - 1; i >= 0; i--) {
+          if (links[i].selected) links.splice(i, 1);
+        }
+        renderStats();
+        renderTable();
+      });
+
+      // Category filter
+      document.querySelectorAll('.cat-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.catFilter;
+          document.querySelectorAll('.cat-filter-btn').forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('bg-primary', act);
+            b.classList.toggle('text-on-primary', act);
+            b.classList.toggle('bg-surface-container-high', !act);
+            b.classList.toggle('text-on-surface-variant', !act);
+          });
+          renderTable();
+        });
+      });
+
+      // Search
+      document.getElementById('link-search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTable();
+      });
+
+      // Verify Links
+      document.getElementById('check-health-btn').addEventListener('click', () => {
+        links.forEach((l) => { l.health = '200 OK'; });
+        renderStats();
+        renderTable();
+      });
+
+      // Bulk Import Toggle & Submit
+      const importPanel = document.getElementById('bulk-import-panel');
+      function toggleImport() { importPanel.classList.toggle('hidden'); }
+      document.getElementById('toggle-import-btn').addEventListener('click', toggleImport);
+      document.getElementById('open-import-rail').addEventListener('click', toggleImport);
+      document.getElementById('close-import-btn').addEventListener('click', () => importPanel.classList.add('hidden'));
+
+      document.getElementById('bulk-import-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = document.getElementById('bulk-import-textarea').value.trim();
+        const cat = document.getElementById('bulk-import-category').value;
+        if (!raw) return;
+        raw.split('\n').forEach((line) => {
+          const clean = line.trim();
+          if (!clean) return;
+          const parts = clean.split('|').map((s) => s.trim());
+          const url = parts.length > 1 ? parts[1] : parts[0];
+          const title = parts.length > 1 ? parts[0] : url.replace(/^https?:\/\//, '').split('/')[0];
+          links.unshift({ id: nextId++, title, url, category: cat, pinned: false, health: '200 OK', selected: false });
+        });
+        document.getElementById('bulk-import-textarea').value = '';
+        importPanel.classList.add('hidden');
+        renderStats();
+        renderTable();
+      });
+
+      // Single Add Toggle & Submit
+      const singleForm = document.getElementById('add-single-form');
+      document.getElementById('toggle-add-single-btn').addEventListener('click', () => {
+        singleForm.classList.toggle('hidden');
+      });
+      singleForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('single-title-input').value.trim();
+        const url = document.getElementById('single-url-input').value.trim();
+        const cat = document.getElementById('single-cat-input').value;
+        if (title && url) {
+          links.unshift({ id: nextId++, title, url, category: cat, pinned: false, health: '200 OK', selected: false });
+          document.getElementById('single-title-input').value = '';
+          document.getElementById('single-url-input').value = '';
+          singleForm.classList.add('hidden');
+          renderStats();
+          renderTable();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

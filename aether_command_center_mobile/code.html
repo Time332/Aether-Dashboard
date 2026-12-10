@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Command Center (Mobile) — Mzamo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9EE939',
+        'on-primary': '#1F3700',
+        'primary-container': '#84CC16',
+        'on-primary-container': '#315200',
+        'secondary': '#DDB7FF',
+        'on-secondary': '#490080',
+        'secondary-container': '#6F00BE',
+        'on-secondary-container': '#D6A9FF',
+        'tertiary': '#FFC1F9',
+        'on-tertiary': '#5A005F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F1511',
+        'on-background': '#DEE4DD',
+        'surface': '#0F1511',
+        'surface-container-lowest': '#0A100C',
+        'surface-container-low': '#171D19',
+        'surface-container': '#1B211D',
+        'surface-container-high': '#252B27',
+        'surface-container-highest': '#303631',
+        'on-surface': '#DEE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C1CAB0',
+        'outline': '#8B947D',
+        'outline-variant': '#424936',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[884px] flex flex-col bg-surface text-on-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky Mobile Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-sm">A</div>
+        <div>
+          <h1 class="font-display text-title-sm text-on-surface">Welcome back, Mzamo</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Brackenfell • <span id="mob-clock" class="font-mono text-primary tabular-nums">00:16:38</span></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-success font-label text-label-sm">ONLINE</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Telemetry & Focus Sprint Strip -->
+      <section class="grid grid-cols-2 gap-gutter-sm" aria-label="Status and Focus">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Focus Sprint</span>
+            <span class="material-symbols-outlined text-secondary text-body-md" aria-hidden="true">timer</span>
+          </div>
+          <span id="mob-timer" class="font-mono text-headline-md text-on-surface tabular-nums">25:00</span>
+          <button type="button" id="mob-focus-btn" class="w-full py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-sm">Start</button>
+        </div>
+
+        <button type="button" id="mob-weather-btn" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs text-left">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-label text-label-sm text-on-surface-variant">Cape Town</span>
+            <span class="material-symbols-outlined text-warning text-body-md" aria-hidden="true">bedtime</span>
+          </div>
+          <span class="font-mono text-headline-md text-on-surface tabular-nums">25°C</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Clear Night • 55%</span>
+        </button>
+      </section>
+
+      <!-- 3D Satellite Map — Home & Sector -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-title-sm text-on-surface">3D Satellite Map</h2>
+            <p class="font-mono text-mono-sm text-primary tabular-nums">34°03&#39;15.3&#34;S 18°42&#39;16.6&#34;E</p>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant">False Bay, CT</span>
+        </header>
+
+        <div class="rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest">
+          <iframe src="https://www.google.com/maps/embed?pb=!4v1796863660639!6m8!1m7!1sPGXAaQueBZeExlHMhhI5iQ!2m2!1d-34.0541514484725!2d18.70523185447852!3f266.526964094995!4f-9.507131340432508!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-56 block" title="3D Satellite &amp; Street View of Mzamo&#39;s Location"></iframe>
+        </div>
+      </article>
+
+      <!-- Quick-Launch Shortcuts (Horizontal Scroll) -->
+      <section aria-label="Quick-launch shortcuts" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <span class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>BuildShift ZA
+        </span>
+        <span class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>GitHub Repo
+        </span>
+        <span class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>Netlify
+        </span>
+        <span class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>Spotify Web
+        </span>
+      </section>
+
+      <!-- Connected Workflow -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Connected Workflow</h2>
+            <p id="mob-wf-summary" class="font-body text-body-sm text-on-surface-variant tabular-nums">Progress: 33% (1 of 3 done)</p>
+          </div>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" id="mob-wf-pct">33%</span>
+        </header>
+        <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+          <div id="mob-wf-bar" class="h-full bg-primary rounded-full" style="width: 33%"></div>
+        </div>
+        <div id="mob-wf-list" class="flex flex-col gap-gutter-sm"></div>
+      </article>
+
+      <!-- December 2026 SAST Calendar -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">December 2026</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Tap a day or import .ics</p>
+          </div>
+          <label for="mob-ics-input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">upload_file</span>
+            <span>Import .ics</span>
+            <input id="mob-ics-input" type="file" accept=".ics,text/calendar" class="sr-only">
+          </label>
+        </header>
+        <div class="grid grid-cols-7 gap-gutter-xs text-center font-label text-label-sm text-outline">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+        <div id="mob-cal-grid" class="grid grid-cols-7 gap-gutter-xs"></div>
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="mob-cal-event" class="font-body text-body-sm text-on-surface-variant">Dec 10: ArtVault UI Sprint Review (14:00)</p>
+            <span id="mob-ics-status" class="hidden font-label text-label-sm text-success shrink-0"></span>
+          </div>
+          <form id="mob-cal-form" class="flex items-center gap-gutter-sm">
+            <input id="mob-cal-input" type="text" placeholder="Add event for selected day..." class="flex-1 min-w-0 rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Save</button>
+          </form>
+        </div>
+      </article>
+
+      <!-- Daily Tasks -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Daily Tasks</h2>
+          <span id="mob-tasks-badge" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary tabular-nums">2 Open</span>
+        </header>
+        <form id="mob-task-form" class="flex items-center gap-gutter-sm">
+          <input id="mob-task-input" type="text" placeholder="Add a daily task..." class="flex-1 min-w-0 rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg">Add</button>
+        </form>
+        <ul id="mob-task-list" class="flex flex-col gap-gutter-sm"></ul>
+      </article>
+
+      <!-- Galaxy Fit3 Health -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Galaxy Fit3 Health</h2>
+          <button type="button" id="mob-steps-btn" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary border border-outline-variant font-label text-label-sm">+500 Steps</button>
+        </header>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-md bg-surface-container-high p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-surface-variant">Steps Today</span>
+            <span id="mob-steps" class="font-mono text-headline-md text-primary tabular-nums">7,420</span>
+            <span class="font-body text-body-sm text-outline">Goal: 10,000</span>
+          </div>
+          <div class="rounded-md bg-surface-container-high p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-surface-variant">Blood Levels</span>
+            <span class="font-mono text-title-sm text-on-surface tabular-nums">SpO2 98%</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums">5.4 mmol/L</span>
+          </div>
+          <div class="rounded-md bg-surface-container-high p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-surface-variant">Sleep (22:30–06:45)</span>
+            <span class="font-mono text-title-sm text-secondary tabular-nums">8h 15m</span>
+            <span class="font-body text-body-sm text-outline">Score 88</span>
+          </div>
+          <div class="rounded-md bg-surface-container-high p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-surface-variant">Hydration</span>
+            <span id="mob-water" class="font-mono text-title-sm text-on-surface tabular-nums">1,750 ml</span>
+            <button type="button" id="mob-water-btn" class="self-start px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest text-primary font-label text-label-sm border border-outline-variant">+250 ml</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Desktop Media & Movie Stream -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Desktop Media &amp; TV</h2>
+          <button type="button" id="mob-tv-btn" class="px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">TV: ON</button>
+        </header>
+        <div class="rounded-md bg-surface-container-high p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-secondary">DESKTOP STREAM • ~/Music</p>
+            <p class="font-title text-title-sm text-on-surface">Cape_LoFi_Session.flac</p>
+          </div>
+          <button type="button" id="mob-play-btn" class="w-10 h-10 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Play or pause">
+            <span id="mob-play-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Live Currency Fluctuations (ZAR) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Currency (ZAR)</h2>
+          <span class="font-mono text-mono-sm text-success">Live</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface">USD</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">R18.14</span>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface">EUR</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">R19.62</span>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface">GBP</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">R23.05</span>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface">CNY</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">R2.51</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Live News Brief (South Africa & Tech) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Live News Brief</h2>
+          <span class="font-mono text-mono-sm text-primary">SA &amp; Tech</span>
+        </header>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary">South Africa • 14m ago</span>
+            <p class="font-title text-title-sm text-on-surface">Cape Town expands municipal fibre &amp; smart grid telemetry across northern suburbs</p>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-secondary">Tech &amp; AI • 22m ago</span>
+            <p class="font-title text-title-sm text-on-surface">Local-first AI agents &amp; WebGPU inference hit 60fps in modern browsers</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Aether AI Gateway (Connected to Desktop) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">smart_toy</span>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Aether AI Gateway</h2>
+              <p class="font-mono text-mono-sm text-on-surface-variant">Autopilot ON • via Desktop</p>
+            </div>
+          </div>
+          <button type="button" id="mob-ai-route-btn" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-success border border-outline-variant font-label text-label-sm whitespace-nowrap">Relay</button>
+        </header>
+        <div id="mob-ai-reply" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md font-body text-body-sm text-on-surface-variant">
+          Connected to Desktop Cockpit (192.168.1.42). Monitoring repos, tagged mail, and Dec 10 event alerts.
+        </div>
+        <form id="mob-ai-form" class="flex items-center gap-gutter-sm">
+          <input id="mob-ai-input" type="text" placeholder="Ask Desktop AI..." class="flex-1 min-w-0 rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Ask</button>
+        </form>
+      </article>
+
+      <!-- YouTube Channel Studio -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-error" aria-hidden="true">smart_display</span>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">YouTube Studio</h2>
+              <p class="font-mono text-mono-sm text-on-surface-variant">@MzamoBuildShift</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-success">312 Live</span>
+        </header>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm text-center">
+            <p class="font-mono text-title-sm text-primary tabular-nums">4,820</p>
+            <p class="font-label text-label-sm text-on-surface-variant">Subs</p>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm text-center">
+            <p class="font-mono text-title-sm text-on-surface tabular-nums">48.2K</p>
+            <p class="font-label text-label-sm text-on-surface-variant">Views</p>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm text-center">
+            <p class="font-mono text-title-sm text-on-surface tabular-nums">3,190</p>
+            <p class="font-label text-label-sm text-on-surface-variant">Likes</p>
+          </div>
+        </div>
+        <div id="mob-yt-comment" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-primary">@DevCape • 12m ago</span>
+          <p class="font-body text-body-sm text-on-surface">&#34;Love the dark forest UI! Will you share the repo?&#34;</p>
+        </div>
+        <form id="mob-yt-form" class="flex items-center gap-gutter-sm">
+          <input id="mob-yt-input" type="text" placeholder="Reply to @DevCape..." class="flex-1 min-w-0 rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Reply</button>
+        </form>
+      </article>
+    </main>
+
+    <!-- Sticky Bottom Navigation Dock -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="AetherCommandCenterMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-surface-container-high text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+        <span>Home</span>
+      </a>
+      <a href="../bulk-link-management-mobile/BulkLinkManagementMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+        <span>Links</span>
+      </a>
+      <a href="../link-analytics-mobile/LinkAnalyticsMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+        <span>Stats</span>
+      </a>
+      <a href="../project-sync-mobile/ProjectSyncDeploymentsMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_sync</span>
+        <span>Sync</span>
+      </a>
+      <a href="../settings-profile-mobile/SettingsProfileMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      function tick() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        document.getElementById('mob-clock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+      setInterval(tick, 1000);
+
+      let sec = 25 * 60;
+      let intv = null;
+      document.getElementById('mob-focus-btn').addEventListener('click', (e) => {
+        if (intv) {
+          clearInterval(intv);
+          intv = null;
+          e.target.textContent = 'Start';
+        } else {
+          e.target.textContent = 'Pause';
+          intv = setInterval(() => {
+            if (sec > 0) {
+              sec--;
+              document.getElementById('mob-timer').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+            }
+          }, 1000);
+        }
+      });
+
+      const acts = [
+        { tag: 'HEALTH', title: 'Morning Routine & Walk', status: 'DONE' },
+        { tag: 'WORKSPACE', title: 'ArtVault UI Sprint', status: 'ACTIVE' },
+        { tag: 'FITNESS', title: 'Evening Strength Session', status: 'UPCOMING' }
+      ];
+      const order = ['UPCOMING', 'ACTIVE', 'DONE'];
+      function renderWf() {
+        const list = document.getElementById('mob-wf-list');
+        list.innerHTML = '';
+        let done = 0;
+        acts.forEach((a) => {
+          if (a.status === 'DONE') done++;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const cls = a.status === 'DONE' ? 'border-success text-success' : a.status === 'ACTIVE' ? 'border-primary text-primary' : 'border-outline-variant text-on-surface-variant';
+          btn.className = `w-full text-left rounded-md bg-surface-container-high border ${cls.split(' ')[0]} p-gutter-md flex items-center justify-between gap-gutter-sm`;
+          btn.innerHTML = `<div><p class="font-label text-label-sm ${cls.split(' ')[1]}">${a.tag} • ${a.status}</p><p class="font-title text-title-sm text-on-surface">${a.title}</p></div><span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">sync</span>`;
+          btn.addEventListener('click', () => {
+            a.status = order[(order.indexOf(a.status) + 1) % order.length];
+            renderWf();
+          });
+          list.appendChild(btn);
+        });
+        const pct = Math.round((done / acts.length) * 100);
+        document.getElementById('mob-wf-summary').textContent = `Progress: ${pct}% (${done} of ${acts.length} done)`;
+        document.getElementById('mob-wf-pct').textContent = `${pct}%`;
+        document.getElementById('mob-wf-bar').style.width = `${pct}%`;
+      }
+      renderWf();
+
+      const tasks = [
+        { text: 'Review ArtVault Studios image upload flow', done: false },
+        { text: 'Sync dashboard assets to Google Drive', done: false },
+        { text: 'Check Brackenfell evening weather', done: true }
+      ];
+      function renderTasks() {
+        const list = document.getElementById('mob-task-list');
+        list.innerHTML = '';
+        let open = 0;
+        tasks.forEach((t) => {
+          if (!t.done) open++;
+          const li = document.createElement('li');
+          li.className = 'p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm';
+          li.innerHTML = `<input type="checkbox" ${t.done ? 'checked' : ''} class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary"><span class="font-body text-body-sm ${t.done ? 'line-through text-outline' : 'text-on-surface'}">${t.text}</span>`;
+          li.querySelector('input').addEventListener('change', (e) => { t.done = e.target.checked; renderTasks(); });
+          list.appendChild(li);
+        });
+        document.getElementById('mob-tasks-badge').textContent = `${open} Open`;
+      }
+      renderTasks();
+      document.getElementById('mob-task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('mob-task-input');
+        if (inp.value.trim()) { tasks.unshift({ text: inp.value.trim(), done: false }); inp.value = ''; renderTasks(); }
+      });
+
+      let steps = 7420;
+      let water = 1750;
+      document.getElementById('mob-steps-btn').addEventListener('click', () => { steps += 500; document.getElementById('mob-steps').textContent = steps.toLocaleString(); });
+      document.getElementById('mob-water-btn').addEventListener('click', () => { water += 250; document.getElementById('mob-water').textContent = `${water.toLocaleString()} ml`; });
+
+      let playing = false;
+      document.getElementById('mob-play-btn').addEventListener('click', () => {
+        playing = !playing;
+        document.getElementById('mob-play-icon').textContent = playing ? 'pause' : 'play_arrow';
+      });
+      let tvOn = true;
+      document.getElementById('mob-tv-btn').addEventListener('click', (e) => {
+        tvOn = !tvOn;
+        e.target.textContent = tvOn ? 'TV: ON' : 'TV: OFF';
+        e.target.classList.toggle('bg-primary', tvOn);
+        e.target.classList.toggle('text-on-primary', tvOn);
+        e.target.classList.toggle('bg-surface-container-high', !tvOn);
+        e.target.classList.toggle('text-outline', !tvOn);
+      });
+
+      // Mobile Calendar & .ics Import
+      let mobSelDay = 10;
+      const mobCalEvents = {
+        5: 'Cape Town Design Meetup (10:00)',
+        8: 'BuildShift ZA Deploy Check',
+        10: 'ArtVault UI Sprint Review (14:00)',
+        15: 'Dentist Appointment (09:30)',
+        25: 'Family Christmas Lunch'
+      };
+      function renderMobCal() {
+        const grid = document.getElementById('mob-cal-grid');
+        grid.innerHTML = '<span></span>';
+        for (let d = 1; d <= 31; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSel = d === mobSelDay;
+          const hasEvt = Boolean(mobCalEvents[d]);
+          btn.className = `relative h-8 rounded font-mono text-mono-sm tabular-nums flex items-center justify-center ${isSel ? 'bg-primary text-on-primary font-semibold' : 'bg-surface-container-low text-on-surface'}`;
+          btn.innerHTML = `${d}${hasEvt ? `<span class="absolute bottom-1 w-1 h-1 rounded-full ${isSel ? 'bg-on-primary' : 'bg-primary'}"></span>` : ''}`;
+          btn.addEventListener('click', () => { mobSelDay = d; renderMobCal(); });
+          grid.appendChild(btn);
+        }
+        document.getElementById('mob-cal-event').textContent = mobCalEvents[mobSelDay]
+          ? `Dec ${mobSelDay}: ${mobCalEvents[mobSelDay]}`
+          : `Dec ${mobSelDay}: No scheduled events`;
+      }
+      renderMobCal();
+      document.getElementById('mob-cal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('mob-cal-input');
+        if (inp.value.trim()) {
+          mobCalEvents[mobSelDay] = mobCalEvents[mobSelDay]
+            ? `${mobCalEvents[mobSelDay]} • ${inp.value.trim()}`
+            : inp.value.trim();
+          inp.value = '';
+          renderMobCal();
+        }
+      });
+      const mobIcs = document.getElementById('mob-ics-input');
+      const mobIcsStatus = document.getElementById('mob-ics-status');
+      mobIcs.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const raw = String(ev.target.result || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+          const blocks = raw.split(/BEGIN:VEVENT/i).slice(1);
+          let imported = 0;
+          let firstDay = null;
+          blocks.forEach((block) => {
+            const dtMatch = block.match(/DTSTART(?:;[^:\r\n]*)?:(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/i);
+            const sumMatch = block.match(/SUMMARY(?:;[^:\r\n]*)?:([^\r\n]+)/i);
+            if (dtMatch && sumMatch) {
+              const day = parseInt(dtMatch[3], 10);
+              if (day >= 1 && day <= 31) {
+                const timeStr = dtMatch[4] && dtMatch[5] ? ` (${dtMatch[4]}:${dtMatch[5]})` : '';
+                const label = `${sumMatch[1].trim()}${timeStr}`;
+                mobCalEvents[day] = mobCalEvents[day] ? `${mobCalEvents[day]} • ${label}` : label;
+                if (firstDay === null) firstDay = day;
+                imported++;
+              }
+            }
+          });
+          if (firstDay !== null) mobSelDay = firstDay;
+          renderMobCal();
+          mobIcsStatus.textContent = imported > 0 ? `+${imported} .ics` : 'None found';
+          mobIcsStatus.classList.remove('hidden');
+          setTimeout(() => mobIcsStatus.classList.add('hidden'), 4000);
+          mobIcs.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Mobile AI Gateway
+      let mobAiDesktop = true;
+      const mobAiRouteBtn = document.getElementById('mob-ai-route-btn');
+      const mobAiReply = document.getElementById('mob-ai-reply');
+      mobAiRouteBtn.addEventListener('click', () => {
+        mobAiDesktop = !mobAiDesktop;
+        mobAiRouteBtn.textContent = mobAiDesktop ? 'Desktop Relay' : 'Cloud Fallback';
+        mobAiRouteBtn.classList.toggle('text-success', mobAiDesktop);
+        mobAiRouteBtn.classList.toggle('text-secondary', !mobAiDesktop);
+      });
+      document.getElementById('mob-ai-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('mob-ai-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        const via = mobAiDesktop ? 'Desktop GPU (Llama 3.2 8B)' : 'Cloud Fallback';
+        mobAiReply.innerHTML = `<span class="font-label text-label-sm text-primary block mb-1">${via}</span>"${q}" — Processed via dashboard mesh. Tasks &amp; sync state up to date.`;
+        inp.value = '';
+      });
+
+      // Mobile YouTube Comment Reply
+      document.getElementById('mob-yt-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('mob-yt-input');
+        if (inp.value.trim()) {
+          const box = document.getElementById('mob-yt-comment');
+          box.innerHTML += `<p class="font-body text-body-sm text-success pl-gutter-sm border-l-2 border-success">@MzamoBuildShift: ${inp.value.trim()}</p>`;
+          inp.value = '';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

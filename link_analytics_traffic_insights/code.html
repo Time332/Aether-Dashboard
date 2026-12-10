@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Analytics &amp; Traffic Insights — Aether Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9EE939',
+        'on-primary': '#1F3700',
+        'primary-container': '#84CC16',
+        'on-primary-container': '#315200',
+        'secondary': '#DDB7FF',
+        'on-secondary': '#490080',
+        'secondary-container': '#6F00BE',
+        'on-secondary-container': '#D6A9FF',
+        'tertiary': '#FFC1F9',
+        'on-tertiary': '#5A005F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F1511',
+        'on-background': '#DEE4DD',
+        'surface': '#0F1511',
+        'surface-container-lowest': '#0A100C',
+        'surface-container-low': '#171D19',
+        'surface-container': '#1B211D',
+        'surface-container-high': '#252B27',
+        'surface-container-highest': '#303631',
+        'on-surface': '#DEE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C1CAB0',
+        'outline': '#8B947D',
+        'outline-variant': '#424936',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Rail (Shared Shell) -->
+    <aside aria-label="Workspace navigation" class="w-16 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-xl sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-xl">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center font-display text-headline-md" title="Aether Command Center">
+          A
+        </div>
+
+        <nav class="flex flex-col items-center gap-gutter-md" aria-label="Primary sections">
+          <a href="../command-center-desktop/AetherCommandCenter.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Command Center Overview" aria-label="Command Center Overview">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+          </a>
+          <a href="../bulk-link-management/BulkLinkManagement.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Bulk Link Management" aria-label="Bulk Link Management">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+          </a>
+          <button type="button" class="w-10 h-10 rounded-md bg-surface-container-high text-primary border border-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Link Analytics &amp; Traffic Insights" aria-label="Link Analytics and Traffic Insights" aria-current="page">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          </button>
+          <a href="../project-sync/ProjectSyncDeployments.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Project Sync &amp; Deployments" aria-label="Project Sync and Deployments">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_sync</span>
+          </a>
+          <a href="../settings-profile/SettingsProfile.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Settings &amp; Profile" aria-label="Settings and Profile">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-md">
+        <button type="button" id="refresh-analytics-rail" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-primary hover:border-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Refresh Telemetry" aria-label="Refresh Telemetry">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">refresh</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-page-margin max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <header class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../command-center-desktop/AetherCommandCenter.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span>Command Center</span>
+            </a>
+            <span class="text-outline">/</span>
+            <a href="../bulk-link-management/BulkLinkManagement.html" class="text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change">Link Library</a>
+            <span class="text-outline">/</span>
+            <span class="font-label text-label-sm text-primary">Analytics &amp; Insights</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <h1 class="font-display text-headline-lg text-on-surface">Link Analytics &amp; Traffic Insights</h1>
+            <span id="telemetry-sync-badge" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-success tabular-nums">Live • SAST</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">Click velocity, referrer sources, and device distribution across Mzamo’s shortcuts and deployed links.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Timeframe Switcher -->
+          <div role="tablist" aria-label="Timeframe" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-surface-container-lowest border border-outline-variant">
+            <button type="button" data-range="7D" class="range-btn px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">7D</button>
+            <button type="button" data-range="30D" class="range-btn px-gutter-md py-gutter-xs rounded text-on-surface-variant font-label text-label-sm hover:text-on-surface">30D</button>
+            <button type="button" data-range="90D" class="range-btn px-gutter-md py-gutter-xs rounded text-on-surface-variant font-label text-label-sm hover:text-on-surface">90D</button>
+          </div>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="refresh-analytics-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Telemetry Strip -->
+      <section aria-label="Key traffic metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Total Clicks</span>
+            <span id="kpi-clicks-delta" class="font-mono text-mono-sm text-success tabular-nums">+18.4%</span>
+          </div>
+          <span id="kpi-clicks" class="font-mono text-mono-lg text-primary tabular-nums">1,482</span>
+          <span class="font-body text-body-sm text-outline">Across 10 tracked links</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Unique Visitors</span>
+            <span id="kpi-visitors-delta" class="font-mono text-mono-sm text-success tabular-nums">+12.1%</span>
+          </div>
+          <span id="kpi-visitors" class="font-mono text-mono-lg text-on-surface tabular-nums">614</span>
+          <span class="font-body text-body-sm text-outline">Cape Town &amp; Global</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Avg. CTR &amp; Uptime</span>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums">99.4% UP</span>
+          </div>
+          <span id="kpi-ctr" class="font-mono text-mono-lg text-secondary tabular-nums">68.2%</span>
+          <span class="font-body text-body-sm text-outline">0.6% 4xx error rate • 112ms avg</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Top Link</span>
+            <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">trending_up</span>
+          </div>
+          <span id="kpi-top-link" class="font-headline text-headline-md text-on-surface">BuildShift ZA</span>
+          <span id="kpi-top-clicks" class="font-mono text-mono-sm text-primary tabular-nums">512 clicks</span>
+        </div>
+      </section>
+
+      <!-- Main Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Click Traffic Over Time -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-8 rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Click Traffic Over Time</h2>
+              <p id="chart-subtitle" class="font-body text-body-sm text-on-surface-variant">Daily click volume (SAST) — click any bar to inspect</p>
+            </div>
+            <div class="px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant">
+              <span id="chart-hover-readout" class="font-mono text-mono-sm text-primary tabular-nums">Peak: Thu • 284 clicks</span>
+            </div>
+          </header>
+
+          <!-- Interactive Bar Chart -->
+          <div id="traffic-chart-bars" class="grid grid-cols-7 gap-gutter-md items-end h-56 pt-gutter-lg border-b border-outline-variant pb-gutter-sm">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="flex items-center justify-between font-body text-body-sm text-on-surface-variant">
+            <span>Primary Spike: BuildShift ZA deployment &amp; ArtVault review</span>
+            <span class="font-mono text-mono-sm text-outline tabular-nums">Avg. Latency: 112ms</span>
+          </div>
+        </article>
+
+        <!-- Traffic Sources & SA Regional Breakdown -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Traffic Sources</h2>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Command Dock</span>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">48%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 48%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-on-surface">GitHub README</span>
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums">26%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 26%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Direct / QR Share</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">16%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-primary-container rounded-full" style="width: 16%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-on-surface">WhatsApp Web</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">10%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-outline rounded-full" style="width: 10%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-sm text-on-surface">South Africa &amp; Regions</h3>
+              <span class="font-mono text-mono-sm text-outline tabular-nums">68% Desktop</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface">Cape Town</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums">54%</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface">Joburg</span>
+                <span class="font-mono text-mono-sm text-secondary tabular-nums">24%</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface">Durban</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">11%</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface">Global</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">11%</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Top Links Performance Table -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Top Links Performance</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Ranked by total click volume and engagement rate</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter top links">
+            <button type="button" data-perf-cat="All" class="perf-cat-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+            <button type="button" data-perf-cat="Workspace" class="perf-cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">Workspace</button>
+            <button type="button" data-perf-cat="Dev &amp; Deploy" class="perf-cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">Dev &amp; Deploy</button>
+            <button type="button" data-perf-cat="Cape Town" class="perf-cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">Cape Town</button>
+          </div>
+        </header>
+
+        <div class="overflow-x-auto rounded-md border border-outline-variant">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-lowest border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+              <tr>
+                <th class="p-gutter-md">Link</th>
+                <th class="p-gutter-md">Category</th>
+                <th class="p-gutter-md text-right"><button type="button" data-sort-key="clicks" class="sort-btn inline-flex items-center gap-gutter-xs text-primary hover:text-primary">Clicks <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_downward</span></button></th>
+                <th class="p-gutter-md text-right">Unique</th>
+                <th class="p-gutter-md text-right"><button type="button" data-sort-key="ctrNum" class="sort-btn inline-flex items-center gap-gutter-xs hover:text-primary">CTR</button></th>
+                <th class="p-gutter-md text-right">Uptime</th>
+                <th class="p-gutter-md text-right"><button type="button" data-sort-key="latencyNum" class="sort-btn inline-flex items-center gap-gutter-xs hover:text-primary">Avg. Latency</button></th>
+                <th class="p-gutter-md text-right">Trend</th>
+              </tr>
+            </thead>
+            <tbody id="perf-tbody" class="divide-y divide-outline-variant bg-surface-container-low font-body text-body-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const rangeData = {
+        '7D': {
+          clicks: '1,482', delta: '+18.4%', visitors: '614', vDelta: '+12.1%', ctr: '68.2%', topClicks: '512 clicks',
+          bars: [
+            { label: 'Mon', val: 168 },
+            { label: 'Tue', val: 210 },
+            { label: 'Wed', val: 194 },
+            { label: 'Thu', val: 284 },
+            { label: 'Fri', val: 246 },
+            { label: 'Sat', val: 182 },
+            { label: 'Sun', val: 198 }
+          ]
+        },
+        '30D': {
+          clicks: '5,940', delta: '+24.0%', visitors: '2,310', vDelta: '+15.8%', ctr: '71.4%', topClicks: '1,920 clicks',
+          bars: [
+            { label: 'W1', val: 1120 },
+            { label: 'W2', val: 1380 },
+            { label: 'W3', val: 1490 },
+            { label: 'W4', val: 1950 },
+            { label: 'W5', val: 1640 },
+            { label: 'W6', val: 1720 },
+            { label: 'Now', val: 1890 }
+          ]
+        },
+        '90D': {
+          clicks: '16,210', delta: '+31.2%', visitors: '6,480', vDelta: '+22.5%', ctr: '69.8%', topClicks: '5,410 clicks',
+          bars: [
+            { label: 'Sep W1', val: 1820 },
+            { label: 'Sep W3', val: 2140 },
+            { label: 'Oct W1', val: 2390 },
+            { label: 'Oct W3', val: 2210 },
+            { label: 'Nov W1', val: 2680 },
+            { label: 'Nov W3', val: 2450 },
+            { label: 'Dec', val: 2920 }
+          ]
+        }
+      };
+
+      let activeRange = '7D';
+
+      function renderRange() {
+        const d = rangeData[activeRange];
+        document.getElementById('kpi-clicks').textContent = d.clicks;
+        document.getElementById('kpi-clicks-delta').textContent = d.delta;
+        document.getElementById('kpi-visitors').textContent = d.visitors;
+        document.getElementById('kpi-visitors-delta').textContent = d.vDelta;
+        document.getElementById('kpi-ctr').textContent = d.ctr;
+        document.getElementById('kpi-top-clicks').textContent = d.topClicks;
+
+        const maxVal = Math.max(...d.bars.map((b) => b.val));
+        const peakBar = d.bars.reduce((a, b) => (b.val > a.val ? b : a), d.bars[0]);
+        document.getElementById('chart-hover-readout').textContent = `Peak: ${peakBar.label} • ${peakBar.val.toLocaleString()} clicks`;
+
+        const container = document.getElementById('traffic-chart-bars');
+        container.innerHTML = '';
+        d.bars.forEach((b) => {
+          const pct = Math.max(12, Math.round((b.val / maxVal) * 100));
+          const isPeak = b === peakBar;
+          const col = document.createElement('div');
+          col.className = 'flex flex-col items-center justify-end gap-gutter-xs h-full group cursor-pointer';
+          col.innerHTML = `
+            <span class="font-mono text-mono-sm text-on-surface-variant opacity-80 group-hover:text-primary tabular-nums">${b.val}</span>
+            <div class="w-full max-w-12 rounded-t-md ${isPeak ? 'bg-primary' : 'bg-surface-container-highest group-hover:bg-primary-container'} transition-colors duration-state-change" style="height: ${pct}%"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">${b.label}</span>
+          `;
+          col.addEventListener('click', () => {
+            document.getElementById('chart-hover-readout').textContent = `${b.label}: ${b.val.toLocaleString()} clicks`;
+          });
+          container.appendChild(col);
+        });
+      }
+
+      renderRange();
+
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRange = btn.dataset.range;
+          document.querySelectorAll('.range-btn').forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('bg-primary', act);
+            b.classList.toggle('text-on-primary', act);
+            b.classList.toggle('text-on-surface-variant', !act);
+          });
+          renderRange();
+        });
+      });
+
+      const perfRows = [
+        { title: 'BuildShift ZA', url: 'mzamo-buildshiftza.netlify.app', category: 'Workspace', clicks: 512, unique: 248, ctr: '74.2%', ctrNum: 74.2, uptime: '99.9%', latency: '94ms', latencyNum: 94, trend: '+24%' },
+        { title: 'GitHub Repo', url: 'github.com/mzamo/aether-command-center', category: 'Dev & Deploy', clicks: 348, unique: 142, ctr: '69.8%', ctrNum: 69.8, uptime: '100%', latency: '118ms', latencyNum: 118, trend: '+15%' },
+        { title: 'Netlify Dashboard', url: 'app.netlify.com/sites/aether', category: 'Dev & Deploy', clicks: 264, unique: 88, ctr: '64.5%', ctrNum: 64.5, uptime: '99.8%', latency: '132ms', latencyNum: 132, trend: '+9%' },
+        { title: 'Cape Town e-Services', url: 'eservices.capetown.gov.za', category: 'Cape Town', clicks: 198, unique: 96, ctr: '58.0%', ctrNum: 58.0, uptime: '99.2%', latency: '164ms', latencyNum: 164, trend: '+4%' },
+        { title: 'ArtVault Studios Staging', url: 'staging.artvault-studios.co.za', category: 'Workspace', clicks: 160, unique: 40, ctr: '52.4%', ctrNum: 52.4, uptime: '97.4%', latency: '210ms', latencyNum: 210, trend: '-3%' }
+      ];
+
+      let activePerfCat = 'All';
+      let sortKey = 'clicks';
+      let sortDesc = true;
+
+      function renderPerfTable() {
+        const tbody = document.getElementById('perf-tbody');
+        tbody.innerHTML = '';
+        const rows = perfRows
+          .filter((r) => activePerfCat === 'All' || r.category === activePerfCat)
+          .slice()
+          .sort((a, b) => (sortDesc ? b[sortKey] - a[sortKey] : a[sortKey] - b[sortKey]));
+
+        rows.forEach((r) => {
+          const isUp = r.trend.startsWith('+');
+          const uptimeHealthy = parseFloat(r.uptime) >= 99;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-high transition-colors duration-state-change';
+          tr.innerHTML = `
+            <td class="p-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-on-surface">${r.title}</span>
+                <span class="font-mono text-mono-sm text-outline">${r.url}</span>
+              </div>
+            </td>
+            <td class="p-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">${r.category}</span></td>
+            <td class="p-gutter-md text-right font-mono text-mono-sm text-on-surface tabular-nums">${r.clicks}</td>
+            <td class="p-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">${r.unique}</td>
+            <td class="p-gutter-md text-right font-mono text-mono-sm text-primary tabular-nums">${r.ctr}</td>
+            <td class="p-gutter-md text-right font-mono text-mono-sm tabular-nums ${uptimeHealthy ? 'text-success' : 'text-warning'}">${r.uptime}</td>
+            <td class="p-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">${r.latency}</td>
+            <td class="p-gutter-md text-right font-mono text-mono-sm tabular-nums ${isUp ? 'text-success' : 'text-warning'}">${r.trend}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+      renderPerfTable();
+
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sortKey;
+          if (sortKey === key) {
+            sortDesc = !sortDesc;
+          } else {
+            sortKey = key;
+            sortDesc = key !== 'latencyNum';
+          }
+          document.querySelectorAll('.sort-btn').forEach((b) => {
+            b.classList.toggle('text-primary', b === btn);
+          });
+          renderPerfTable();
+        });
+      });
+
+      document.querySelectorAll('.perf-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePerfCat = btn.dataset.perfCat;
+          document.querySelectorAll('.perf-cat-btn').forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('bg-primary', act);
+            b.classList.toggle('text-on-primary', act);
+            b.classList.toggle('bg-surface-container-high', !act);
+            b.classList.toggle('text-on-surface-variant', !act);
+          });
+          renderPerfTable();
+        });
+      });
+
+      function refreshTelemetry() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        document.getElementById('telemetry-sync-badge').textContent = `Synced ${pad(now.getHours())}:${pad(now.getMinutes())} SAST`;
+      }
+      document.getElementById('refresh-analytics-btn').addEventListener('click', refreshTelemetry);
+      document.getElementById('refresh-analytics-rail').addEventListener('click', refreshTelemetry);
+    })();
+  </script>
+
+
+</body></html>

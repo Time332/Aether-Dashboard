@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Profile (Mobile) — Aether Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9EE939',
+        'on-primary': '#1F3700',
+        'primary-container': '#84CC16',
+        'on-primary-container': '#315200',
+        'secondary': '#DDB7FF',
+        'on-secondary': '#490080',
+        'secondary-container': '#6F00BE',
+        'on-secondary-container': '#D6A9FF',
+        'tertiary': '#FFC1F9',
+        'on-tertiary': '#5A005F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F1511',
+        'on-background': '#DEE4DD',
+        'surface': '#0F1511',
+        'surface-container-lowest': '#0A100C',
+        'surface-container-low': '#171D19',
+        'surface-container': '#1B211D',
+        'surface-container-high': '#252B27',
+        'surface-container-highest': '#303631',
+        'on-surface': '#DEE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C1CAB0',
+        'outline': '#8B947D',
+        'outline-variant': '#424936',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[884px] flex flex-col bg-surface text-on-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky Mobile Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-sm">A</div>
+        <div>
+          <h1 class="font-display text-title-sm text-on-surface">Settings &amp; Profile</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Mzamo • SAST</p>
+        </div>
+      </div>
+      <button type="button" id="mob-save-btn" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Save</button>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Identity Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-display text-headline-md">M</div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Mzamo</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">BuildShift ZA • Cape Town</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Display Name</span>
+            <input type="text" value="Mzamo" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Home Coordinates</span>
+            <input type="text" value="34°03&#39;15.3&#34;S 18°42&#39;16.6&#34;E" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+      </article>
+
+      <!-- Connected Services -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-on-surface">Integrations</h2>
+        <label class="flex items-center justify-between p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant">
+          <span class="font-body text-body-sm text-on-surface">Samsung Health Sync</span>
+          <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+        </label>
+        <label class="flex items-center justify-between p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant">
+          <span class="font-body text-body-sm text-on-surface">Spotify &amp; Smart TV</span>
+          <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+        </label>
+        <label class="flex items-center justify-between p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant">
+          <span class="font-body text-body-sm text-on-surface">Live Google Maps Embed</span>
+          <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+        </label>
+      </article>
+
+      <!-- Destructive Zone -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-title text-title-sm text-on-surface">Reset Local Data</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Clear tasks &amp; shortcuts</p>
+        </div>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-sm">Reset</button>
+      </article>
+    </main>
+
+    <!-- Sticky Bottom Navigation Dock -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../command-center-mobile/AetherCommandCenterMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+        <span>Home</span>
+      </a>
+      <a href="../bulk-link-management-mobile/BulkLinkManagementMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+        <span>Links</span>
+      </a>
+      <a href="../link-analytics-mobile/LinkAnalyticsMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+        <span>Stats</span>
+      </a>
+      <a href="../project-sync-mobile/ProjectSyncDeploymentsMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_sync</span>
+        <span>Sync</span>
+      </a>
+      <a href="SettingsProfileMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-surface-container-high text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mob-save-btn');
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Saved';
+        setTimeout(() => { btn.textContent = 'Save'; }, 1500);
+      });
+    })();
+  </script>
+
+
+</body></html>

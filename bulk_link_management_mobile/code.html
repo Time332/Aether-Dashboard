@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Link Management (Mobile) — Aether Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9EE939',
+        'on-primary': '#1F3700',
+        'primary-container': '#84CC16',
+        'on-primary-container': '#315200',
+        'secondary': '#DDB7FF',
+        'on-secondary': '#490080',
+        'secondary-container': '#6F00BE',
+        'on-secondary-container': '#D6A9FF',
+        'tertiary': '#FFC1F9',
+        'on-tertiary': '#5A005F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F1511',
+        'on-background': '#DEE4DD',
+        'surface': '#0F1511',
+        'surface-container-lowest': '#0A100C',
+        'surface-container-low': '#171D19',
+        'surface-container': '#1B211D',
+        'surface-container-high': '#252B27',
+        'surface-container-highest': '#303631',
+        'on-surface': '#DEE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C1CAB0',
+        'outline': '#8B947D',
+        'outline-variant': '#424936',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[884px] flex flex-col bg-surface text-on-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky Mobile Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-sm">A</div>
+        <div>
+          <h1 class="font-display text-title-sm text-on-surface">Bulk Link Management</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" id="mob-links-subtitle">10 Saved • 6 Pinned</p>
+        </div>
+      </div>
+      <button type="button" id="mob-toggle-import" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">+ Import</button>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Stats 2x2 -->
+      <section class="grid grid-cols-2 gap-gutter-sm" aria-label="Link counts">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between">
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Total</p>
+            <p id="mob-stat-total" class="font-mono text-headline-md text-on-surface tabular-nums">10</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">bookmarks</span>
+        </div>
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between">
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Needs Review</p>
+            <p id="mob-stat-broken" class="font-mono text-headline-md text-warning tabular-nums">2</p>
+          </div>
+          <span class="material-symbols-outlined text-warning text-headline-md" aria-hidden="true">warning</span>
+        </div>
+      </section>
+
+      <!-- Collapsible Bulk Import -->
+      <form id="mob-import-form" class="hidden rounded-lg bg-surface-container-low border border-primary p-gutter-md flex flex-col gap-gutter-sm">
+        <textarea id="mob-import-text" rows="3" placeholder="Paste URLs (one per line)..." class="w-full rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-sm font-mono text-mono-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        <button type="submit" class="w-full py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg">Import All</button>
+      </form>
+
+      <!-- Search & Category Filter -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-outline text-body-md">search</span>
+          <input id="mob-link-search" type="search" placeholder="Filter links or URLs..." class="w-full rounded-md bg-surface-container-lowest border border-outline-variant pl-9 pr-gutter-md py-gutter-xs font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+          <button type="button" data-cat="All" class="mob-cat-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+          <button type="button" data-cat="Workspace" class="mob-cat-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">Workspace</button>
+          <button type="button" data-cat="Dev &amp; Deploy" class="mob-cat-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">Dev &amp; Deploy</button>
+          <button type="button" data-cat="Cape Town" class="mob-cat-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">Cape Town</button>
+        </div>
+      </div>
+
+      <!-- Bulk Action Bar -->
+      <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-xs">
+        <label class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
+          <input id="mob-select-all" type="checkbox" class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+          <span id="mob-sel-count">0 sel</span>
+        </label>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" id="mob-bulk-pin" disabled class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-primary font-label text-label-sm disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed">Pin</button>
+          <button type="button" id="mob-bulk-del" disabled class="px-gutter-sm py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-sm disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed">Delete</button>
+        </div>
+      </div>
+
+      <!-- Mobile Link Cards -->
+      <div id="mob-links-list" class="flex flex-col gap-gutter-sm"></div>
+    </main>
+
+    <!-- Sticky Bottom Navigation Dock -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../command-center-mobile/AetherCommandCenterMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+        <span>Home</span>
+      </a>
+      <a href="BulkLinkManagementMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-surface-container-high text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+        <span>Links</span>
+      </a>
+      <a href="../link-analytics-mobile/LinkAnalyticsMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+        <span>Stats</span>
+      </a>
+      <a href="../project-sync-mobile/ProjectSyncDeploymentsMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_sync</span>
+        <span>Sync</span>
+      </a>
+      <a href="../settings-profile-mobile/SettingsProfileMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const links = [
+        { id: 1, title: 'BuildShift ZA', url: 'mzamo-buildshiftza.netlify.app', category: 'Workspace', pinned: true, health: '200 OK', selected: false },
+        { id: 2, title: 'GitHub Repo', url: 'github.com/mzamo/aether', category: 'Dev & Deploy', pinned: true, health: '200 OK', selected: false },
+        { id: 3, title: 'Netlify Dashboard', url: 'app.netlify.com/sites/aether', category: 'Dev & Deploy', pinned: true, health: '200 OK', selected: false },
+        { id: 4, title: 'Cape Town e-Services', url: 'eservices.capetown.gov.za', category: 'Cape Town', pinned: true, health: '200 OK', selected: false },
+        { id: 5, title: 'ArtVault Studios Staging', url: 'staging.artvault-studios.co.za', category: 'Workspace', pinned: false, health: '404 Check', selected: false },
+        { id: 6, title: 'Old Portfolio Archive', url: 'mzamo-v1.netlify.app', category: 'Workspace', pinned: false, health: '404 Check', selected: false }
+      ];
+      let activeCat = 'All';
+      let query = '';
+      let nextId = 7;
+
+      function filtered() {
+        return links.filter((l) => (activeCat === 'All' || l.category === activeCat) && (!query || l.title.toLowerCase().includes(query) || l.url.toLowerCase().includes(query)));
+      }
+
+      function render() {
+        const list = document.getElementById('mob-links-list');
+        list.innerHTML = '';
+        filtered().forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm';
+          const hCls = item.health === '200 OK' ? 'text-success' : 'text-warning';
+          const pCls = item.pinned ? 'text-primary border-primary' : 'text-on-surface-variant border-outline-variant';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm min-w-0">
+                <input type="checkbox" ${item.selected ? 'checked' : ''} class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+                <div class="min-w-0">
+                  <p class="font-title text-title-sm text-on-surface">${item.title}</p>
+                  <p class="font-mono text-mono-sm text-outline">${item.url}</p>
+                </div>
+              </label>
+              <span class="font-mono text-mono-sm ${hCls} shrink-0">${item.health}</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">${item.category}</span>
+              <button type="button" class="pin-btn px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm ${pCls}">${item.pinned ? 'Pinned' : 'Library'}</button>
+            </div>
+          `;
+          card.querySelector('input').addEventListener('change', (e) => { item.selected = e.target.checked; render(); });
+          card.querySelector('.pin-btn').addEventListener('click', () => { item.pinned = !item.pinned; render(); });
+          list.appendChild(card);
+        });
+
+        const total = links.length;
+        const pinned = links.filter((l) => l.pinned).length;
+        const broken = links.filter((l) => l.health !== '200 OK').length;
+        const sel = links.filter((l) => l.selected).length;
+        document.getElementById('mob-stat-total').textContent = total;
+        document.getElementById('mob-stat-broken').textContent = broken;
+        document.getElementById('mob-links-subtitle').textContent = `${total} Saved • ${pinned} Pinned`;
+        document.getElementById('mob-sel-count').textContent = `${sel} sel`;
+        document.getElementById('mob-bulk-pin').disabled = sel === 0;
+        document.getElementById('mob-bulk-del').disabled = sel === 0;
+      }
+      render();
+
+      document.getElementById('mob-select-all').addEventListener('change', (e) => {
+        filtered().forEach((l) => { l.selected = e.target.checked; });
+        render();
+      });
+      document.getElementById('mob-bulk-pin').addEventListener('click', () => {
+        links.forEach((l) => { if (l.selected) { l.pinned = true; l.selected = false; } });
+        render();
+      });
+      document.getElementById('mob-bulk-del').addEventListener('click', () => {
+        for (let i = links.length - 1; i >= 0; i--) { if (links[i].selected) links.splice(i, 1); }
+        render();
+      });
+      document.getElementById('mob-link-search').addEventListener('input', (e) => { query = e.target.value.toLowerCase(); render(); });
+      document.querySelectorAll('.mob-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('.mob-cat-btn').forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('bg-primary', act);
+            b.classList.toggle('text-on-primary', act);
+            b.classList.toggle('bg-surface-container-high', !act);
+            b.classList.toggle('text-on-surface-variant', !act);
+          });
+          render();
+        });
+      });
+      document.getElementById('mob-toggle-import').addEventListener('click', () => { document.getElementById('mob-import-form').classList.toggle('hidden'); });
+      document.getElementById('mob-import-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = document.getElementById('mob-import-text').value.trim();
+        if (!raw) return;
+        raw.split('\n').forEach((line) => {
+          const u = line.trim();
+          if (u) links.unshift({ id: nextId++, title: u.replace(/^https?:\/\//, '').split('/')[0], url: u, category: 'Workspace', pinned: false, health: '200 OK', selected: false });
+        });
+        document.getElementById('mob-import-text').value = '';
+        document.getElementById('mob-import-form').classList.add('hidden');
+        render();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Profile — Aether Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9EE939',
+        'on-primary': '#1F3700',
+        'primary-container': '#84CC16',
+        'on-primary-container': '#315200',
+        'secondary': '#DDB7FF',
+        'on-secondary': '#490080',
+        'secondary-container': '#6F00BE',
+        'on-secondary-container': '#D6A9FF',
+        'tertiary': '#FFC1F9',
+        'on-tertiary': '#5A005F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F1511',
+        'on-background': '#DEE4DD',
+        'surface': '#0F1511',
+        'surface-container-lowest': '#0A100C',
+        'surface-container-low': '#171D19',
+        'surface-container': '#1B211D',
+        'surface-container-high': '#252B27',
+        'surface-container-highest': '#303631',
+        'on-surface': '#DEE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C1CAB0',
+        'outline': '#8B947D',
+        'outline-variant': '#424936',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Rail (Shared Shell) -->
+    <aside aria-label="Workspace navigation" class="w-16 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-xl sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-xl">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center font-display text-headline-md" title="Aether Command Center">
+          A
+        </div>
+
+        <nav class="flex flex-col items-center gap-gutter-md" aria-label="Primary sections">
+          <a href="../command-center-desktop/AetherCommandCenter.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Command Center Overview" aria-label="Command Center Overview">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+          </a>
+          <a href="../bulk-link-management/BulkLinkManagement.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Bulk Link Management" aria-label="Bulk Link Management">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link</span>
+          </a>
+          <a href="../link-analytics/LinkAnalytics.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Link Analytics &amp; Traffic Insights" aria-label="Link Analytics and Traffic Insights">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          </a>
+          <a href="../project-sync/ProjectSyncDeployments.html" class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Project Sync &amp; Deployments" aria-label="Project Sync and Deployments">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_sync</span>
+          </a>
+          <button type="button" class="w-10 h-10 rounded-md bg-surface-container-high text-primary border border-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" title="Settings &amp; Profile" aria-label="Settings and Profile" aria-current="page">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-page-margin max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <header class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../command-center-desktop/AetherCommandCenter.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span>Command Center</span>
+            </a>
+            <span class="text-outline">/</span>
+            <span class="font-label text-label-sm text-primary">Settings &amp; Profile</span>
+          </div>
+          <h1 class="font-display text-headline-lg text-on-surface">Settings &amp; Profile</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Manage Mzamo’s identity, location coordinates, connected integrations, and dashboard preferences.</p>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="save-settings-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Save Changes</span>
+        </button>
+      </header>
+
+      <!-- Profile Identity Block -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-display text-headline-lg">M</div>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Mzamo</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Product Builder &amp; Designer • BuildShift ZA</p>
+              <p class="font-mono text-mono-sm text-primary tabular-nums">34°03&#39;15.3&#34;S 18°42&#39;16.6&#34;E • Cape Town (SAST)</p>
+            </div>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-success font-label text-label-sm">Workspace Active</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Display Name</span>
+            <input type="text" value="Mzamo" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Home Coordinates (3D Map)</span>
+            <input type="text" value="34°03&#39;15.3&#34;S 18°42&#39;16.6&#34;E" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Location Label</span>
+            <input type="text" value="False Bay Sector • Cape Town" class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Timezone &amp; Units</span>
+            <select class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option selected>SAST (UTC+2) • Metric (°C, km/h, ml)</option>
+              <option>UTC • Metric</option>
+            </select>
+          </label>
+        </div>
+      </article>
+
+      <!-- Connected Integrations & Preferences -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md h-full">
+          <h2 class="font-headline text-headline-md text-on-surface">Connected Services</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Samsung Health Sync</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Steps, heart rate, sleep &amp; hydration</p>
+              </div>
+              <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Spotify Connect &amp; Smart TV</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Living Room TV &amp; audio playback</p>
+              </div>
+              <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Live News Brief (SA &amp; Tech)</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Auto-refresh headlines every 15m</p>
+              </div>
+              <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            </label>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md h-full">
+          <h2 class="font-headline text-headline-md text-on-surface">Focus &amp; Notifications</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">25m Pomodoro Sprint Chime</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Play subtle alert when timer completes</p>
+              </div>
+              <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Messages Hub Badges</p>
+                <p class="font-body text-body-sm text-on-surface-variant">WhatsApp, Discord, and Gmail alerts</p>
+              </div>
+              <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Live Google Maps Embed</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Enable interactive Street View on export</p>
+              </div>
+              <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            </label>
+          </div>
+        </article>
+      </div>
+
+      <!-- Isolated Destructive / Data Management Zone -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">Reset Workspace Data</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Clear local tasks, custom shortcuts, and cached telemetry.</p>
+        </div>
+        <button type="button" id="reset-workspace-btn" class="px-gutter-lg py-gutter-sm rounded bg-error-container text-on-error-container font-label text-label-lg hover:opacity-90">Reset Local Data</button>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const saveBtn = document.getElementById('save-settings-btn');
+      saveBtn.addEventListener('click', () => {
+        saveBtn.querySelector('span').textContent = 'Saved';
+        setTimeout(() => { saveBtn.querySelector('span').textContent = 'Save Changes'; }, 1500);
+      });
+      document.getElementById('reset-workspace-btn').addEventListener('click', (e) => {
+        e.target.textContent = 'Workspace Reset';
+        setTimeout(() => { e.target.textContent = 'Reset Local Data'; }, 1500);
+      });
+    })();
+  </script>
+
+
+</body></html>
